@@ -1,26 +1,31 @@
 import { z } from 'zod';
 
-// Remove caracteres de controle e limita tamanho (saneamento básico de entrada).
-const cleanString = (max: number) =>
-  z
-    .string()
-    .transform((s) => s.replace(/[\u0000-\u001F\u007F]/g, '').trim())
-    .pipe(z.string().min(1).max(max));
-
+// Saneia e aceita string | null | undefined, devolvendo string|null.
 const optionalString = (max: number) =>
-  z
-    .string()
-    .transform((s) => s.replace(/[\u0000-\u001F\u007F]/g, '').trim())
-    .pipe(z.string().max(max))
-    .optional()
-    .transform((v) => (v ? v : null));
+  z.preprocess(
+    (v) => {
+      if (v === undefined || v === null) return null;
+      const s = String(v).replace(/[\u0000-\u001F\u007F]/g, '').trim();
+      return s === '' ? null : s;
+    },
+    z.string().max(max).nullable(),
+  );
 
-const phoneSchema = z
-  .string()
-  .transform((s) => s.replace(/[^\d+()\-\s]/g, '').trim())
-  .pipe(z.string().max(30))
-  .optional()
-  .transform((v) => (v ? v : null));
+// Campo de texto obrigatório (saneado).
+const cleanString = (max: number) =>
+  z.preprocess(
+    (v) => (typeof v === 'string' ? v.replace(/[\u0000-\u001F\u007F]/g, '').trim() : v),
+    z.string().min(1).max(max),
+  );
+
+const phoneSchema = z.preprocess(
+  (v) => {
+    if (v === undefined || v === null) return null;
+    const s = String(v).replace(/[^\d+()\-\s]/g, '').trim();
+    return s === '' ? null : s;
+  },
+  z.string().max(30).nullable(),
+);
 
 export const reserveSchema = z.object({
   name: cleanString(120),

@@ -32,6 +32,12 @@ export async function adminRoutes(app: FastifyInstance) {
 
   app.get('/api/admin/me', { preHandler: requireAdmin }, async () => ({ ok: true }));
 
+  // Diagnóstico: indica se o armazenamento de imagens (Blob) está configurado.
+  app.get('/api/admin/config-check', { preHandler: requireAdmin }, async () => ({
+    blobConfigured: !!config.blobToken,
+    dbConfigured: !!config.databaseUrl,
+  }));
+
   // ─── Dashboard ─────────────────────────────────────────────
   app.get('/api/admin/dashboard', { preHandler: requireAdmin }, async () => {
     const db = await getDb();
