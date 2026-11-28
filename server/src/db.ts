@@ -21,12 +21,17 @@ let dbImpl: Db | null = null;
 
 async function createDb(): Promise<Db> {
   if (config.databaseUrl) {
-    // Produção / Neon (driver serverless via HTTP)
-    const { neon } = await import('@neondatabase/serverless');
-    const sql: any = neon(config.databaseUrl, { fullResults: true });
+    // Produção / Neon (driver serverless, API compatível com node-postgres)
+    const { Pool, neonConfig } = await import('@neondatabase/serverless');
+    // Node (< 22) não tem WebSocket global; o Pool do Neon precisa de um.
+    if (!(globalThis as any).WebSocket) {
+      const ws = (await import('ws')).default;
+      (neonConfig as any).webSocketConstructor = ws;
+    }
+    const pool = new Pool({ connectionString: config.databaseUrl });
     return {
       async query(text, params = []) {
-        const r: any = await sql.query(text, params);
+        const r: any = await pool.query(text, params);
         return { rows: r.rows as any[], rowCount: r.rowCount ?? r.rows.length };
       },
     };
