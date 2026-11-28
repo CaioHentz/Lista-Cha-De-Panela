@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#F7F0E6"/>
+  <rect x="30" y="30" width="1140" height="570" fill="none" stroke="#A08A6A" stroke-width="2" opacity="0.6"/>
+  <g transform="translate(600,250)" fill="none" stroke="#A08A6A" stroke-width="3" opacity="0.8" stroke-linecap="round">
+    <path d="M-60 -40 C -90 -10, -90 30, -60 40 M60 -40 C 90 -10, 90 30, 60 40"/>
+    <path d="M0 -70 C -20 -50, -20 -20, 0 -10 C 20 -20, 20 -50, 0 -70Z" fill="#C0825A" stroke="none" opacity="0.5"/>
+  </g>
+  <text x="600" y="300" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="110" fill="#6D3914">Caio &amp; Bruna</text>
+  <text x="600" y="380" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="34" letter-spacing="10" fill="#A08A6A">CHÁ DE PANELA</text>
+  <text x="600" y="450" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="30" fill="#C0825A">31 · 01 · 2027</text>
+</svg>

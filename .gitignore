@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+web/dist/
+server/dist/
+
+# Database (persisted locally / on host volume)
+server/data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Uploaded gift/gallery images (keep folder, ignore contents)
+server/uploads/*
+!server/uploads/.gitkeep
+
+# Env
+.env
+.env.local
+server/.env
+
+# Logs / OS
+*.log
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+
+# Prints de revisão (não precisam ir pro repositório)
+screenshots/

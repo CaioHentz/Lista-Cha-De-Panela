@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-forest font-sans antialiased;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-serif;
+  }
+
+  ::selection {
+    background: #6D3914;
+    color: #F7F0E6;
+  }
+}
+
+@layer components {
+  .section {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .eyebrow {
+    @apply font-sans text-xs font-medium uppercase tracking-widest2 text-sage;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5
+      text-sm font-medium tracking-wide transition-all duration-300
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
+      focus-visible:ring-sage/60 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-forest text-cream hover:bg-forest-deep active:scale-[0.98];
+  }
+
+  .btn-terracotta {
+    @apply btn bg-terracotta text-white hover:bg-terracotta/90 active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-forest ring-1 ring-sage/40 hover:bg-sage/10;
+  }
+
+  .card {
+    @apply rounded-2xl bg-white shadow-card ring-1 ring-sage/15;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-sage/30 bg-white px-4 py-3 text-base
+      text-forest placeholder:text-sage/60 transition
+      focus:border-sage focus:outline-none focus:ring-2 focus:ring-sage/25;
+  }
+
+  .label {
+    @apply mb-1.5 block font-sans text-sm font-medium text-forest/80;
+  }
+}
+
+/* Barra de rolagem discreta */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d8c9b2;
+  border-radius: 999px;
+  border: 3px solid #f7f0e6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
