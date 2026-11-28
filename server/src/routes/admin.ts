@@ -333,6 +333,14 @@ export async function adminRoutes(app: FastifyInstance) {
       return { ok: true, url: blob.url };
     }
 
+    // Em produção (serverless) sem Blob configurado: não há disco gravável.
+    if (config.databaseUrl) {
+      return reply.code(503).send({
+        error:
+          'Armazenamento de imagens ainda não configurado. Ative o Vercel Blob no projeto (Storage → Blob) e refaça o deploy.',
+      });
+    }
+
     fs.mkdirSync(config.uploadsDir, { recursive: true });
     const dest = path.join(config.uploadsDir, fname);
     await pipeline(data.file, fs.createWriteStream(dest));
