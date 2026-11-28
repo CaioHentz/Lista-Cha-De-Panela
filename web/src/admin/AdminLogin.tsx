@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { api } from '../lib/api';
+import { api, ApiError } from '../lib/api';
 import { useToast } from '../lib/toast';
 import { Sprig } from '../components/Decor';
 
@@ -15,8 +15,12 @@ export function AdminLogin({ onSuccess }: { onSuccess: () => void }) {
       await api.post('/api/admin/login', { password });
       toast('Bem-vindo(a)! 🍃', 'success');
       onSuccess();
-    } catch {
-      toast('Senha incorreta.', 'error');
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 401) {
+        toast('Senha incorreta.', 'error');
+      } else {
+        toast('Não foi possível conectar ao servidor. Tente novamente.', 'error');
+      }
     } finally {
       setBusy(false);
     }
