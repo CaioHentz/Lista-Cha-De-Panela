@@ -71,7 +71,7 @@ export function Hero({ event }: { event: EventConfig }) {
         >
           {!!event.feature_rsvp && (
             <button className="btn-primary" onClick={() => scrollTo('#confirmar')}>
-              Quero celebrar com vocês
+              Confirmar presença
             </button>
           )}
           {!!event.feature_gifts && (

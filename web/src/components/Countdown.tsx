@@ -69,7 +69,7 @@ export function Countdown({
           <>
             <Reveal delay={0.1}>
               <h2 className="mt-4 mb-9 font-display text-2xl text-forest/90 sm:text-3xl">
-                Faltam pouquinho para celebrarmos juntos
+                Falta pouco para celebrarmos juntos
               </h2>
             </Reveal>
             <Reveal delay={0.2}>
