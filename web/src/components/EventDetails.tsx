@@ -19,7 +19,12 @@ function googleCalendarUrl(event: EventConfig): string {
   let dates: string;
   if (event.event_time) {
     const start = eventDate(event.event_date, event.event_time);
-    const end = new Date(start.getTime() + 3 * 3600_000);
+    // Término fixo às 20:00 (horário de Brasília); se o início já for >= 20:00, usa +2h.
+    const eightPm = eventDate(event.event_date, '20:00');
+    const end =
+      eightPm.getTime() > start.getTime()
+        ? eightPm
+        : new Date(start.getTime() + 2 * 3600_000);
     const fmt = (d: Date) =>
       `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(
         d.getUTCHours(),
